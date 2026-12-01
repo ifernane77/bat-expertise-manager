@@ -18,3 +18,95 @@ let clients = [
     { id: 5, nom: "Paul Robert", email: "paul.robert@example.com", telephone: "0600000005" },
     { id: 6, nom: "Nadia Morel", email: "nadia.morel@example.com", telephone: "0600000006" }
 ];
+
+// Devis fictifs
+const devis = [
+    {
+        reference: "DEV-001",
+        client: "Jean Martin",
+        date: "02/11/2026",
+        montant: 850,
+        statut: "Accepté"
+    },
+    {
+        reference: "DEV-002",
+        client: "Sophie Bernard",
+        date: "03/11/2026",
+        montant: 450,
+        statut: "Accepté"
+    },
+    {
+        reference: "DEV-003",
+        client: "Karim Dupont",
+        date: "04/11/2026",
+        montant: 1200,
+        statut: "En attente"
+    },
+    {
+        reference: "DEV-004",
+        client: "Marie Laurent",
+        date: "05/11/2026",
+        montant: 700,
+        statut: "En attente"
+    },
+    {
+        reference: "DEV-005",
+        client: "Paul Robert",
+        date: "06/11/2026",
+        montant: 950,
+        statut: "Refusé"
+    },
+    {
+        reference: "DEV-006",
+        client: "Nadia Morel",
+        date: "09/11/2026",
+        montant: 1500,
+        statut: "Accepté"
+    }
+];
+
+// Factures fictives
+const factures = [
+    {
+        reference: "FAC-001",
+        client: "Jean Martin",
+        date: "04/11/2026",
+        montant: 850,
+        statut: "Payée"
+    },
+    {
+        reference: "FAC-002",
+        client: "Sophie Bernard",
+        date: "05/11/2026",
+        montant: 450,
+        statut: "Payée"
+    },
+    {
+        reference: "FAC-003",
+        client: "Karim Dupont",
+        date: "06/11/2026",
+        montant: 1200,
+        statut: "En attente"
+    },
+    {
+        reference: "FAC-004",
+        client: "Marie Laurent",
+        date: "07/11/2026",
+        montant: 700,
+        statut: "En attente"
+    },
+    {
+        reference: "FAC-005",
+        client: "Paul Robert",
+        date: "09/11/2026",
+        montant: 950,
+        statut: "En retard"
+    },
+    {
+        reference: "FAC-006",
+        client: "Nadia Morel",
+        date: "10/11/2026",
+        montant: 1500,
+        statut: "Payée"
+    }
+];

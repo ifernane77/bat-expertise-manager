@@ -275,3 +275,51 @@ if (listeClients) {
 
 }
 
+// ===== CONSULTATION DES DEVIS ET FACTURES =====
+
+// Construire un tableau de documents commerciaux fictifs
+function afficherDocuments(documents, corpsTableau) {
+    corpsTableau.textContent = "";
+
+    documents.forEach(function(documentCommercial) {
+        const ligne = document.createElement("tr");
+
+        const montantFormate = documentCommercial.montant.toLocaleString(
+            "fr-FR",
+            {
+                style: "currency",
+                currency: "EUR"
+            }
+        );
+
+        const valeurs = [
+            documentCommercial.reference,
+            documentCommercial.client,
+            documentCommercial.date,
+            montantFormate,
+            documentCommercial.statut
+        ];
+
+        valeurs.forEach(function(valeur) {
+            const cellule = document.createElement("td");
+            cellule.textContent = valeur;
+            ligne.appendChild(cellule);
+        });
+
+        corpsTableau.appendChild(ligne);
+    });
+}
+
+// Afficher les devis uniquement sur la page Devis
+const listeDevis = document.getElementById("liste-devis");
+
+if (listeDevis) {
+    afficherDocuments(devis, listeDevis);
+}
+
+// Afficher les factures uniquement sur la page Factures
+const listeFactures = document.getElementById("liste-factures");
+
+if (listeFactures) {
+    afficherDocuments(factures, listeFactures);
+}
