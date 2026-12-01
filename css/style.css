@@ -181,3 +181,11 @@ button:hover {
     }
 
 }
+
+/* Résultat de la recherche des clients */
+
+#resultat-recherche-clients {
+    padding: 12px;
+    border-left: 4px solid #1e3a5f;
+    background-color: #e5e7eb;
+}

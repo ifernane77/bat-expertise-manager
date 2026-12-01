@@ -132,6 +132,9 @@ if (listeClients) {
     const rechercheClient =
         document.getElementById("recherche-client");
 
+    const resultatRechercheClients =
+        document.getElementById("resultat-recherche-clients");
+
     // Actualiser le tableau selon le nom recherché
     function actualiserListeClients() {
         const recherche = rechercheClient.value.trim().toLowerCase();
@@ -139,6 +142,19 @@ if (listeClients) {
         const clientsFiltres = clients.filter(function(client) {
             return client.nom.toLowerCase().includes(recherche);
         });
+
+        // Décrire le résultat de la recherche
+        if (clients.length === 0) {
+            resultatRechercheClients.textContent =
+                "Aucun client enregistré. Utilisez « Ajouter un client ».";
+        } else if (clientsFiltres.length === 0) {
+            resultatRechercheClients.textContent =
+                "Aucun client ne correspond à cette recherche.";
+        } else {
+            resultatRechercheClients.textContent =
+                "Clients affichés : " + clientsFiltres.length +
+                " / " + clients.length;
+        }
 
         // Vider les anciennes lignes avant de reconstruire l'affichage
         listeClients.textContent = "";
