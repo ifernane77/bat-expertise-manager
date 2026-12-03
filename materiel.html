@@ -37,7 +37,13 @@
 
                 <h3>Liste du matériel</h3>
 
-                <button type="button">Nouveau mouvement</button>
+                <button type="button" disabled>Nouveau mouvement</button>
+
+                <p>
+                    <label for="recherche-materiel">Rechercher un matériel par nom :</label>
+                    <input type="search" id="recherche-materiel" placeholder="Exemple : Perceuse">
+                </p>
+                <p id="resultat-recherche-materiel" role="status"></p>
 
                 <table class="tableau">
 
@@ -51,55 +57,7 @@
                         </tr>
                     </thead>
 
-                    <tbody>
-                        <tr>
-                            <td>MAT-001</td>
-                            <td>Perceuse</td>
-                            <td>2</td>
-                            <td>Disponible</td>
-                            <td>Atelier</td>
-                        </tr>
-
-                        <tr>
-                            <td>MAT-002</td>
-                            <td>Échelle</td>
-                            <td>1</td>
-                            <td>Sorti</td>
-                            <td>Chantier A</td>
-                        </tr>
-
-                        <tr>
-                            <td>MAT-003</td>
-                            <td>Humidimètre</td>
-                            <td>2</td>
-                            <td>Disponible</td>
-                            <td>Atelier</td>
-                        </tr>
-
-                        <tr>
-                            <td>MAT-004</td>
-                            <td>Caméra thermique</td>
-                            <td>1</td>
-                            <td>Sorti</td>
-                            <td>Chantier B</td>
-                        </tr>
-
-                        <tr>
-                            <td>MAT-005</td>
-                            <td>Mètre laser</td>
-                            <td>3</td>
-                            <td>Disponible</td>
-                            <td>Atelier</td>
-                        </tr>
-
-                        <tr>
-                            <td>MAT-006</td>
-                            <td>Casque de sécurité</td>
-                            <td>5</td>
-                            <td>Disponible</td>
-                            <td>Atelier</td>
-                        </tr>
-                    </tbody>
+                    <tbody id="liste-materiel"></tbody>
 
                 </table>
 
@@ -108,6 +66,9 @@
         </main>
 
     </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
 
 </body>
 </html>

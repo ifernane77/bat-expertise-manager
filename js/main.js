@@ -470,3 +470,56 @@ if (apercuDossiers) {
         apercuDossiers.appendChild(ligne);
     });
 }
+
+
+// ===== INVENTAIRE DU MATÉRIEL =====
+
+const listeMateriel = document.getElementById("liste-materiel");
+
+if (listeMateriel) {
+    const rechercheMateriel = document.getElementById("recherche-materiel");
+    const resultatRechercheMateriel = document.getElementById("resultat-recherche-materiel");
+
+    function afficherMateriel() {
+        const recherche = rechercheMateriel.value.trim().toLowerCase();
+        const materielFiltre = materiel.filter(function(equipement) {
+            return equipement.nom.toLowerCase().includes(recherche);
+        });
+
+        listeMateriel.textContent = "";
+        if (materiel.length === 0) {
+            resultatRechercheMateriel.textContent = "Aucun matériel enregistré.";
+        } else if (materielFiltre.length === 0) {
+            resultatRechercheMateriel.textContent = "Aucun matériel ne correspond à cette recherche.";
+        } else {
+            // Compter les références, pas la somme des quantités
+            resultatRechercheMateriel.textContent =
+                "Références affichées : " + materielFiltre.length + " / " + materiel.length;
+        }
+
+        materielFiltre.forEach(function(equipement) {
+            const ligne = document.createElement("tr");
+            const valeurs = [
+                equipement.reference,
+                equipement.nom,
+                equipement.quantite,
+                equipement.statut,
+                equipement.emplacement
+            ];
+
+            valeurs.forEach(function(valeur) {
+                const cellule = document.createElement("td");
+                cellule.textContent = valeur;
+                ligne.appendChild(cellule);
+            });
+
+            listeMateriel.appendChild(ligne);
+        });
+    }
+
+    rechercheMateriel.addEventListener("input", function() {
+        afficherMateriel();
+    });
+
+    afficherMateriel();
+}

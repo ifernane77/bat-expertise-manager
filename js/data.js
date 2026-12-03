@@ -110,3 +110,13 @@ const factures = [
         statut: "Payée"
     }
 ];
+
+// Inventaire fictif du matériel
+let materiel = [
+    {"reference": "MAT-001", "nom": "Perceuse", "quantite": 2, "statut": "Disponible", "emplacement": "Atelier"},
+    {"reference": "MAT-002", "nom": "Échelle", "quantite": 1, "statut": "Sorti", "emplacement": "Chantier A"},
+    {"reference": "MAT-003", "nom": "Humidimètre", "quantite": 2, "statut": "Disponible", "emplacement": "Atelier"},
+    {"reference": "MAT-004", "nom": "Caméra thermique", "quantite": 1, "statut": "Sorti", "emplacement": "Chantier B"},
+    {"reference": "MAT-005", "nom": "Mètre laser", "quantite": 3, "statut": "Disponible", "emplacement": "Atelier"},
+    {"reference": "MAT-006", "nom": "Casque de sécurité", "quantite": 5, "statut": "Disponible", "emplacement": "Atelier"}
+];
