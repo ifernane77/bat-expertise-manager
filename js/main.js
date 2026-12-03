@@ -477,6 +477,21 @@ if (apercuDossiers) {
 const listeMateriel = document.getElementById("liste-materiel");
 
 if (listeMateriel) {
+    // Stocker l'inventaire et son historique ensemble
+    let mouvements = [];
+    try {
+        const sauvegarde = localStorage.getItem("bat-expertise-materiel");
+        if (sauvegarde !== null) {
+            const donnees = JSON.parse(sauvegarde);
+            if (donnees && Array.isArray(donnees.materiel) && Array.isArray(donnees.mouvements)) {
+                materiel = donnees.materiel;
+                mouvements = donnees.mouvements;
+            }
+        }
+    } catch (erreur) {
+        console.warn("Lecture du matériel impossible : inventaire initial conservé.", erreur);
+    }
+
     const rechercheMateriel = document.getElementById("recherche-materiel");
     const resultatRechercheMateriel = document.getElementById("resultat-recherche-materiel");
 
@@ -521,5 +536,129 @@ if (listeMateriel) {
         afficherMateriel();
     });
 
+    const formulaireMouvement = document.getElementById("formulaire-mouvement");
+    const boutonNouveauMouvement = document.getElementById("nouveau-mouvement");
+    const choixMateriel = document.getElementById("materiel-mouvement");
+    const choixMouvement = document.getElementById("type-mouvement");
+    const champChantier = document.getElementById("chantier-mouvement");
+    const destinationMouvement = document.getElementById("destination-mouvement");
+    const listeMouvements = document.getElementById("liste-mouvements");
+    const messageMouvements = document.getElementById("message-mouvements");
+
+    materiel.forEach(function(equipement) {
+        const option = document.createElement("option");
+        option.value = equipement.reference;
+        option.textContent = equipement.reference + " — " + equipement.nom +
+            " (quantité : " + equipement.quantite + ")";
+        choixMateriel.appendChild(option);
+    });
+
+    function afficherHistoriqueMouvements() {
+        listeMouvements.textContent = "";
+        messageMouvements.textContent = mouvements.length === 0
+            ? "Aucun mouvement enregistré dans cette application."
+            : "Mouvements enregistrés : " + mouvements.length;
+
+        mouvements.forEach(function(mouvement) {
+            const ligne = document.createElement("tr");
+            const valeurs = [
+                new Date(mouvement.date).toLocaleString("fr-FR"),
+                mouvement.reference, mouvement.nom, mouvement.type,
+                mouvement.quantite, mouvement.depart, mouvement.destination
+            ];
+            valeurs.forEach(function(valeur) {
+                const cellule = document.createElement("td");
+                cellule.textContent = valeur;
+                ligne.appendChild(cellule);
+            });
+            listeMouvements.appendChild(ligne);
+        });
+    }
+
+    function adapterDestinationMouvement() {
+        const sortie = choixMouvement.value === "Sortie";
+        destinationMouvement.hidden = !sortie;
+        champChantier.required = sortie;
+    }
+
+    function fermerFormulaireMouvement() {
+        formulaireMouvement.reset();
+        adapterDestinationMouvement();
+        formulaireMouvement.hidden = true;
+        boutonNouveauMouvement.focus();
+    }
+
+    boutonNouveauMouvement.addEventListener("click", function() {
+        formulaireMouvement.reset();
+        adapterDestinationMouvement();
+        formulaireMouvement.hidden = false;
+        choixMateriel.focus();
+    });
+
+    document.getElementById("annuler-mouvement").addEventListener("click", function() {
+        fermerFormulaireMouvement();
+    });
+    choixMouvement.addEventListener("change", adapterDestinationMouvement);
+
+    formulaireMouvement.addEventListener("submit", function(evenement) {
+        evenement.preventDefault();
+        const equipement = materiel.find(function(element) {
+            return element.reference === choixMateriel.value;
+        });
+        const type = choixMouvement.value;
+        if (!equipement || (type !== "Sortie" && type !== "Retour")) {
+            alert("Sélectionnez un matériel et un mouvement valides.");
+            return;
+        }
+        if (type === "Sortie" && equipement.statut !== "Disponible") {
+            alert("Ce matériel est déjà sorti. Enregistrez son retour avant une nouvelle sortie.");
+            return;
+        }
+        if (type === "Retour" && equipement.statut !== "Sorti") {
+            alert("Ce matériel est déjà disponible à l'atelier.");
+            return;
+        }
+
+        const destination = type === "Retour" ? "Atelier" : champChantier.value.trim();
+        if (destination === "") {
+            alert("Indiquez le nom du chantier fictif.");
+            return;
+        }
+
+        // Conserver l'état précédent si l'enregistrement échoue
+        const ancienStatut = equipement.statut;
+        const ancienEmplacement = equipement.emplacement;
+        mouvements.push({
+            date: new Date().toISOString(),
+            reference: equipement.reference,
+            nom: equipement.nom,
+            type: type,
+            quantite: equipement.quantite,
+            depart: ancienEmplacement,
+            destination: destination
+        });
+        equipement.statut = type === "Sortie" ? "Sorti" : "Disponible";
+        equipement.emplacement = destination;
+
+        try {
+            localStorage.setItem("bat-expertise-materiel", JSON.stringify({
+                materiel: materiel,
+                mouvements: mouvements
+            }));
+        } catch (erreur) {
+            mouvements.pop();
+            equipement.statut = ancienStatut;
+            equipement.emplacement = ancienEmplacement;
+            console.warn("Enregistrement du mouvement impossible.", erreur);
+            alert("Le mouvement n'a pas été enregistré. Réessayez après avoir vérifié le stockage du navigateur.");
+            return;
+        }
+
+        afficherMateriel();
+        afficherHistoriqueMouvements();
+        fermerFormulaireMouvement();
+    });
+
     afficherMateriel();
+    afficherHistoriqueMouvements();
 }

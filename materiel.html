@@ -37,7 +37,29 @@
 
                 <h3>Liste du matériel</h3>
 
-                <button type="button" disabled>Nouveau mouvement</button>
+                <button type="button" id="nouveau-mouvement">Nouveau mouvement</button>
+
+                <form id="formulaire-mouvement" hidden>
+                    <h3>Entrée ou sortie de matériel</h3>
+                    <p>Un mouvement concerne toute la quantité de la référence sélectionnée.</p>
+                    <p>
+                        <label for="materiel-mouvement">Matériel :</label>
+                        <select id="materiel-mouvement" required></select>
+                    </p>
+                    <p>
+                        <label for="type-mouvement">Mouvement :</label>
+                        <select id="type-mouvement">
+                            <option value="Sortie">Sortie vers un chantier</option>
+                            <option value="Retour">Retour à l'atelier</option>
+                        </select>
+                    </p>
+                    <p id="destination-mouvement">
+                        <label for="chantier-mouvement">Chantier fictif :</label>
+                        <input type="text" id="chantier-mouvement" required>
+                    </p>
+                    <button type="submit">Enregistrer le mouvement</button>
+                    <button type="button" id="annuler-mouvement">Annuler</button>
+                </form>
 
                 <p>
                     <label for="recherche-materiel">Rechercher un matériel par nom :</label>
@@ -61,6 +83,25 @@
 
                 </table>
 
+            </section>
+
+            <section>
+                <h3>Historique des mouvements</h3>
+                <p id="message-mouvements" role="status"></p>
+                <table class="tableau">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Référence</th>
+                            <th>Matériel</th>
+                            <th>Mouvement</th>
+                            <th>Quantité</th>
+                            <th>De</th>
+                            <th>Vers</th>
+                        </tr>
+                    </thead>
+                    <tbody id="liste-mouvements"></tbody>
+                </table>
             </section>
 
         </main>
