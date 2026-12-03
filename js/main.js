@@ -359,7 +359,7 @@ if (listeFactures) {
 const listeDossiers = document.getElementById("liste-dossiers");
 
 if (listeDossiers) {
-    dossiers.forEach(function(dossier) {
+    function afficherDossier(dossier) {
         const ligne = document.createElement("tr");
         const valeurs = [dossier.reference, dossier.client, dossier.typeExpertise];
 
@@ -390,6 +390,66 @@ if (listeDossiers) {
         celluleStatut.appendChild(selectStatut);
         ligne.appendChild(celluleStatut);
         listeDossiers.appendChild(ligne);
+    }
+
+    dossiers.forEach(function(dossier) {
+        afficherDossier(dossier);
+    });
+
+    const boutonNouveauDossier = document.getElementById("bouton-nouveau-dossier");
+    const formulaireDossier = document.getElementById("formulaire-dossier");
+    const boutonAnnulerDossier = document.getElementById("annuler-dossier");
+    const champClientDossier = document.getElementById("client-dossier");
+    const champTypeDossier = document.getElementById("type-dossier");
+
+    function fermerFormulaireDossier() {
+        formulaireDossier.reset();
+        formulaireDossier.hidden = true;
+        boutonNouveauDossier.focus();
+    }
+
+    boutonNouveauDossier.addEventListener("click", function() {
+        formulaireDossier.reset();
+        formulaireDossier.hidden = false;
+        champClientDossier.focus();
+    });
+
+    boutonAnnulerDossier.addEventListener("click", function() {
+        fermerFormulaireDossier();
+    });
+
+    formulaireDossier.addEventListener("submit", function(evenement) {
+        evenement.preventDefault();
+
+        const nomClient = champClientDossier.value.trim();
+        const typeExpertise = champTypeDossier.value.trim();
+
+        if (nomClient === "" || typeExpertise === "") {
+            alert("Merci de remplir tous les champs.");
+            return;
+        }
+
+        // Trouver le plus grand numéro pour éviter une référence en double
+        let dernierNumero = 0;
+        dossiers.forEach(function(dossier) {
+            const numero = Number(dossier.reference.replace("EXP-", ""));
+            if (numero > dernierNumero) {
+                dernierNumero = numero;
+            }
+        });
+
+        const reference = "EXP-" + String(dernierNumero + 1).padStart(3, "0");
+        const nouveauDossier = {
+            reference: reference,
+            client: nomClient,
+            typeExpertise: typeExpertise,
+            statut: "En attente"
+        };
+
+        dossiers.push(nouveauDossier);
+        sauvegarderDossiers();
+        afficherDossier(nouveauDossier);
+        fermerFormulaireDossier();
     });
 }
 

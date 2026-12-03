@@ -36,7 +36,22 @@
             <section>
                 <h3>Liste des dossiers</h3>
 
-                <button type="button" disabled>Nouveau dossier</button>
+                <button type="button" id="bouton-nouveau-dossier">Nouveau dossier</button>
+
+                <form id="formulaire-dossier" hidden>
+                    <h3>Nouveau dossier</h3>
+                    <p>
+                        <label for="client-dossier">Nom du client fictif :</label>
+                        <input type="text" id="client-dossier" required>
+                    </p>
+                    <p>
+                        <label for="type-dossier">Type d'expertise :</label>
+                        <input type="text" id="type-dossier" required>
+                    </p>
+                    <p>La référence est automatique. Le statut initial est « En attente ».</p>
+                    <button type="submit">Enregistrer le dossier</button>
+                    <button type="button" id="annuler-dossier">Annuler</button>
+                </form>
 
                 <table class="tableau">
 
