@@ -1,3 +1,32 @@
+// ===== STOCKAGE DES DOSSIERS =====
+
+// Restaurer les données avant le calcul des statistiques
+try {
+    const sauvegardeDossiers = localStorage.getItem("bat-expertise-dossiers");
+
+    if (sauvegardeDossiers !== null) {
+        const dossiersSauvegardes = JSON.parse(sauvegardeDossiers);
+
+        if (Array.isArray(dossiersSauvegardes)) {
+            dossiers = dossiersSauvegardes;
+        }
+    }
+} catch (erreur) {
+    console.warn("Lecture des dossiers impossible : données initiales conservées.", erreur);
+}
+
+function sauvegarderDossiers() {
+    try {
+        localStorage.setItem("bat-expertise-dossiers", JSON.stringify(dossiers));
+    } catch (erreur) {
+        console.warn("Sauvegarde des dossiers impossible.", erreur);
+        alert(
+            "Le changement est appliqué pour cette session, " +
+            "mais la sauvegarde des dossiers a échoué."
+        );
+    }
+}
+
 
  // ===== TABLEAU DE BORD =====
 
@@ -322,4 +351,62 @@ const listeFactures = document.getElementById("liste-factures");
 
 if (listeFactures) {
     afficherDocuments(factures, listeFactures);
+}
+
+
+// ===== SUIVI DES DOSSIERS =====
+
+const listeDossiers = document.getElementById("liste-dossiers");
+
+if (listeDossiers) {
+    dossiers.forEach(function(dossier) {
+        const ligne = document.createElement("tr");
+        const valeurs = [dossier.reference, dossier.client, dossier.typeExpertise];
+
+        valeurs.forEach(function(valeur) {
+            const cellule = document.createElement("td");
+            cellule.textContent = valeur;
+            ligne.appendChild(cellule);
+        });
+
+        const celluleStatut = document.createElement("td");
+        const selectStatut = document.createElement("select");
+        selectStatut.setAttribute("aria-label", "Statut du dossier " + dossier.reference);
+
+        const statuts = ["En attente", "En cours", "Terminé"];
+        statuts.forEach(function(statut) {
+            const option = document.createElement("option");
+            option.value = statut;
+            option.textContent = statut;
+            selectStatut.appendChild(option);
+        });
+
+        selectStatut.value = dossier.statut;
+        selectStatut.addEventListener("change", function() {
+            dossier.statut = selectStatut.value;
+            sauvegarderDossiers();
+        });
+
+        celluleStatut.appendChild(selectStatut);
+        ligne.appendChild(celluleStatut);
+        listeDossiers.appendChild(ligne);
+    });
+}
+
+// Utiliser les mêmes données pour l'aperçu du tableau de bord
+const apercuDossiers = document.getElementById("apercu-dossiers");
+
+if (apercuDossiers) {
+    dossiers.forEach(function(dossier) {
+        const ligne = document.createElement("tr");
+        const valeurs = [dossier.reference, dossier.client, dossier.statut];
+
+        valeurs.forEach(function(valeur) {
+            const cellule = document.createElement("td");
+            cellule.textContent = valeur;
+            ligne.appendChild(cellule);
+        });
+
+        apercuDossiers.appendChild(ligne);
+    });
 }

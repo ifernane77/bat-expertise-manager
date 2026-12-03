@@ -36,7 +36,7 @@
             <section>
                 <h3>Liste des dossiers</h3>
 
-                <button type="button">Nouveau dossier</button>
+                <button type="button" disabled>Nouveau dossier</button>
 
                 <table class="tableau">
 
@@ -49,49 +49,7 @@
                         </tr>
                     </thead>
 
-                    <tbody>
-                        <tr>
-                            <td>EXP-001</td>
-                            <td>Jean Martin</td>
-                            <td>Expertise bâtiment</td>
-                            <td>En cours</td>
-                        </tr>
-
-                        <tr>
-                            <td>EXP-002</td>
-                            <td>Sophie Bernard</td>
-                            <td>Diagnostic humidité</td>
-                            <td>Terminé</td>
-                        </tr>
-
-                        <tr>
-                            <td>EXP-003</td>
-                            <td>Karim Dupont</td>
-                            <td>Expertise toiture</td>
-                            <td>En attente</td>
-                        </tr>
-
-                        <tr>
-                            <td>EXP-004</td>
-                            <td>Marie Laurent</td>
-                            <td>Expertise fissures</td>
-                            <td>En cours</td>
-                        </tr>
-
-                        <tr>
-                            <td>EXP-005</td>
-                            <td>Paul Robert</td>
-                            <td>Diagnostic bâtiment</td>
-                            <td>Terminé</td>
-                        </tr>
-
-                        <tr>
-                            <td>EXP-006</td>
-                            <td>Nadia Morel</td>
-                            <td>Expertise structure</td>
-                            <td>En cours</td>
-                        </tr>
-                    </tbody>
+                    <tbody id="liste-dossiers"></tbody>
 
                 </table>
 
@@ -100,6 +58,9 @@
         </main>
 
     </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
 
 </body>
 </html>

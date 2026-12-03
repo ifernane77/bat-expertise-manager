@@ -1,11 +1,11 @@
 
-const dossiers = [
-    { reference: "EXP-001", statut: "En cours" },
-    { reference: "EXP-002", statut: "Terminé" },
-    { reference: "EXP-003", statut: "En attente" },
-    { reference: "EXP-004", statut: "En cours" },
-    { reference: "EXP-005", statut: "Terminé" },
-    { reference: "EXP-006", statut: "En cours" }
+let dossiers = [
+    {"reference": "EXP-001", "client": "Jean Martin", "typeExpertise": "Expertise bâtiment", "statut": "En cours"},
+    {"reference": "EXP-002", "client": "Sophie Bernard", "typeExpertise": "Diagnostic humidité", "statut": "Terminé"},
+    {"reference": "EXP-003", "client": "Karim Dupont", "typeExpertise": "Expertise toiture", "statut": "En attente"},
+    {"reference": "EXP-004", "client": "Marie Laurent", "typeExpertise": "Expertise fissures", "statut": "En cours"},
+    {"reference": "EXP-005", "client": "Paul Robert", "typeExpertise": "Diagnostic bâtiment", "statut": "Terminé"},
+    {"reference": "EXP-006", "client": "Nadia Morel", "typeExpertise": "Expertise structure", "statut": "En cours"}
 ];
 
 
